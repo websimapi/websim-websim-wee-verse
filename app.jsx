@@ -133,7 +133,8 @@ const ImageUploader = ({ onWeeCreated }) => {
         imageUrl: weeImageUrl,
         createdAt: (/* @__PURE__ */ new Date()).toISOString()
       };
-      const updatedHistory = existingHistory ? [...existingHistory.history, newHistoryEntry] : [newHistoryEntry];
+      const currentHistoryArray = existingHistory ? existingHistory.history : [];
+      const updatedHistory = [...currentHistoryArray, newHistoryEntry];
       await room.collection("wee_history").upsert({
         id: historyRecordId,
         history: updatedHistory
@@ -151,87 +152,87 @@ const ImageUploader = ({ onWeeCreated }) => {
   return /* @__PURE__ */ jsxDEV("div", { className: "bg-white p-6 rounded-lg shadow-lg mb-8 max-w-md mx-auto", children: [
     /* @__PURE__ */ jsxDEV("h2", { className: "text-xl font-bold text-center text-gray-800 mb-4", children: "Create a New Wee!" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 131,
+      lineNumber: 137,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "flex flex-col items-center", children: [
       /* @__PURE__ */ jsxDEV("label", { htmlFor: "file-upload", className: "w-full h-48 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center cursor-pointer hover:border-indigo-500 hover:bg-gray-50 transition-colors", children: image ? /* @__PURE__ */ jsxDEV("img", { src: image, alt: "Preview", className: "max-h-full max-w-full object-contain rounded-lg" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 135,
+        lineNumber: 141,
         columnNumber: 25
       }) : /* @__PURE__ */ jsxDEV("div", { className: "text-center text-gray-500", children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fas fa-camera text-4xl mb-2" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 138,
+          lineNumber: 144,
           columnNumber: 29
         }),
         /* @__PURE__ */ jsxDEV("p", { children: "Tap to upload a photo" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 139,
+          lineNumber: 145,
           columnNumber: 29
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 137,
+        lineNumber: 143,
         columnNumber: 25
       }) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 133,
+        lineNumber: 139,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("input", { id: "file-upload", type: "file", accept: "image/*", className: "hidden", onChange: handleImageChange, disabled: loading }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 143,
+        lineNumber: 149,
         columnNumber: 17
       }),
       error && /* @__PURE__ */ jsxDEV("p", { className: "text-red-500 mt-2 text-sm", children: error }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 145,
+        lineNumber: 151,
         columnNumber: 27
       }),
       /* @__PURE__ */ jsxDEV("button", { onClick: createWee, disabled: !image || loading, className: "mt-4 w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105 flex items-center justify-center", children: loading ? /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV("div", { className: "loader mr-3", style: { width: "20px", height: "20px", borderWidth: "3px" } }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 150,
+          lineNumber: 156,
           columnNumber: 29
         }),
         /* @__PURE__ */ jsxDEV("span", { children: status || "Creating..." }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 151,
+          lineNumber: 157,
           columnNumber: 29
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 149,
+        lineNumber: 155,
         columnNumber: 25
       }) : /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fas fa-magic mr-2" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 155,
+          lineNumber: 161,
           columnNumber: 29
         }),
         /* @__PURE__ */ jsxDEV("span", { children: "Make my Wee" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 156,
+          lineNumber: 162,
           columnNumber: 29
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 154,
+        lineNumber: 160,
         columnNumber: 25
       }) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 147,
+        lineNumber: 153,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 132,
+      lineNumber: 138,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 130,
+    lineNumber: 136,
     columnNumber: 9
   });
 };
@@ -248,32 +249,32 @@ const WeeCard = ({ wee }) => {
   return /* @__PURE__ */ jsxDEV("div", { className: "bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-transform duration-300 fade-in", children: [
     /* @__PURE__ */ jsxDEV("img", { src: wee.image_url, alt: "A Wee", className: "w-full h-auto aspect-square object-cover" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 179,
+      lineNumber: 185,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "p-3 bg-gray-50", children: /* @__PURE__ */ jsxDEV("div", { className: "flex items-center", children: [
       /* @__PURE__ */ jsxDEV("img", { src: `https://images.websim.com/avatar/${user.username}`, className: "w-6 h-6 rounded-full mr-2", alt: user.username }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 182,
+        lineNumber: 188,
         columnNumber: 21
       }),
       /* @__PURE__ */ jsxDEV("p", { className: "text-sm font-medium text-gray-700 truncate", children: user.username }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 183,
+        lineNumber: 189,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 181,
+      lineNumber: 187,
       columnNumber: 17
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 180,
+      lineNumber: 186,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 178,
+    lineNumber: 184,
     columnNumber: 9
   });
 };
@@ -282,28 +283,28 @@ const WeeGallery = () => {
   if (loading && (!wees || wees.length === 0)) {
     return /* @__PURE__ */ jsxDEV("div", { className: "text-center p-10", children: /* @__PURE__ */ jsxDEV("div", { className: "loader mx-auto", style: { borderColor: "#4f46e5", borderBottomColor: "#f0f4f8" } }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 194,
+      lineNumber: 200,
       columnNumber: 50
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 194,
+      lineNumber: 200,
       columnNumber: 16
     });
   }
   if (!wees || wees.length === 0) {
     return /* @__PURE__ */ jsxDEV("p", { className: "text-center text-gray-500 py-10", children: "No Wees in the universe yet. Be the first!" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 198,
+      lineNumber: 204,
       columnNumber: 16
     });
   }
   return /* @__PURE__ */ jsxDEV("div", { className: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4", children: wees.map((wee) => /* @__PURE__ */ jsxDEV(WeeCard, { wee }, wee.id, false, {
     fileName: "<stdin>",
-    lineNumber: 203,
+    lineNumber: 209,
     columnNumber: 30
   })) }, void 0, false, {
     fileName: "<stdin>",
-    lineNumber: 202,
+    lineNumber: 208,
     columnNumber: 9
   });
 };
@@ -320,50 +321,50 @@ const MyWees = () => {
   if (loading) {
     return /* @__PURE__ */ jsxDEV("div", { className: "text-center p-10", children: /* @__PURE__ */ jsxDEV("div", { className: "loader mx-auto", style: { borderColor: "#4f46e5", borderBottomColor: "#f0f4f8" } }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 223,
+      lineNumber: 229,
       columnNumber: 50
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 223,
+      lineNumber: 229,
       columnNumber: 16
     });
   }
   if (reversedHistory.length === 0) {
     return /* @__PURE__ */ jsxDEV("p", { className: "text-center text-gray-500 py-10", children: "You haven't created any Wees yet. Let's make one!" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 227,
+      lineNumber: 233,
       columnNumber: 16
     });
   }
   return /* @__PURE__ */ jsxDEV("div", { className: "space-y-4", children: reversedHistory.map((item, index) => /* @__PURE__ */ jsxDEV("div", { className: "bg-white p-4 rounded-lg shadow-md flex items-center space-x-4 fade-in", children: [
     /* @__PURE__ */ jsxDEV("img", { src: item.imageUrl, alt: "My Wee", className: "w-20 h-20 rounded-lg object-cover" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 234,
+      lineNumber: 240,
       columnNumber: 22
     }),
     /* @__PURE__ */ jsxDEV("div", { className: "flex-grow", children: [
       /* @__PURE__ */ jsxDEV("p", { className: "text-sm text-gray-500", children: "Created on:" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 236,
+        lineNumber: 242,
         columnNumber: 26
       }),
       /* @__PURE__ */ jsxDEV("p", { className: "font-medium text-gray-800", children: new Date(item.createdAt).toLocaleString() }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 237,
+        lineNumber: 243,
         columnNumber: 26
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 235,
+      lineNumber: 241,
       columnNumber: 22
     })
   ] }, index, true, {
     fileName: "<stdin>",
-    lineNumber: 233,
+    lineNumber: 239,
     columnNumber: 18
   })) }, void 0, false, {
     fileName: "<stdin>",
-    lineNumber: 231,
+    lineNumber: 237,
     columnNumber: 9
   });
 };
@@ -375,44 +376,44 @@ function App() {
   return /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV(Header, { currentView, setCurrentView }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 257,
+      lineNumber: 263,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("main", { className: "container mx-auto p-4 flex-grow", children: [
       /* @__PURE__ */ jsxDEV(ImageUploader, { onWeeCreated: handleWeeCreated }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 259,
+        lineNumber: 265,
         columnNumber: 17
       }, this),
       currentView === "gallery" && /* @__PURE__ */ jsxDEV(WeeGallery, {}, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 261,
+        lineNumber: 267,
         columnNumber: 47
       }, this),
       currentView === "my-wees" && /* @__PURE__ */ jsxDEV(MyWees, {}, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 262,
+        lineNumber: 268,
         columnNumber: 47
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 258,
+      lineNumber: 264,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("footer", { className: "text-center py-4 text-sm text-gray-500", children: "Welcome to the Wee-verse!" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 264,
+      lineNumber: 270,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 256,
+    lineNumber: 262,
     columnNumber: 9
   }, this);
 }
 const root = createRoot(document.getElementById("root"));
 root.render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 272,
+  lineNumber: 278,
   columnNumber: 13
 }));
